@@ -1,1 +1,1 @@
-Configure your Jira server using Set-JiraConfigServer.  See the Configuration page for more details on PSJira's configuration file.
+Configure your Jira server using Set-JiraConfigServer.  See the [[Configuration]] page for more details on PSJira's configuration file.
