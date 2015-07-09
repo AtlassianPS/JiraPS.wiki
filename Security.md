@@ -1,0 +1,25 @@
+# Security
+
+## Supported authentication types
+
+At present, PSJira supports HTTP Basic authentication, and session-based authentication (using cookies).  JIRA does provide support for OAuth; support for this in PSJira is in the works, but isn't ready to go yet.
+
+**HTTP Basic authentication uses a weak encryption method to transmit credentials.  If you are at all concerned about security, do not use this on an instance of JIRA that does not use HTTPS traffic!**
+
+## Using HTTP Basic authentication
+
+Every function in PSJira has a -Credential parameter, which allows you to pass a PSCredential object to your JIRA server.  This is transmitted over HTTP Basic authentication, using the [Authorization header](http://www.w3.org/Protocols/HTTP/1.0/spec.html#Authorization).  You can pass a Credential object to each function to authenticate separately for each API call.
+
+## Creating a PSJira session
+
+If you prefer not to constantly pass your credentials around, PSJira also supports persistent Web sessions using cookies.  You can create a PSJira session, which is stored in the module's PrivateData, and PSJira will fall back on that session object when no credentials are provided.
+
+```powershell
+New-JiraSession -Credential (Get-Credential myjirauser)
+```
+
+To obtain information about the saved Jira session, use Get-JiraSession:
+
+```powershell
+Get-JiraSession
+```
