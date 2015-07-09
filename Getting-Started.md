@@ -25,3 +25,15 @@ Searching for a JIRA issue via [JQL](https://confluence.atlassian.com/display/JI
 ```powershell
 Get-JiraIssue -Query 'project = "TEST"'
 ```
+
+Adding a comment to an issue:
+
+```powershell
+Get-JiraIssue JRA-001 | Add-JiraIssueComment 'Test comment from PowerShell'
+```
+
+or
+
+```powershell
+Add-JiraIssueComment 'Test comment from PowerShell again' -Issue JRA-001
+```
