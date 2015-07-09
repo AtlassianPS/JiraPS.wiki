@@ -23,3 +23,5 @@ To obtain information about the saved Jira session, use Get-JiraSession:
 ```powershell
 Get-JiraSession
 ```
+
+For even easier authentication, it's possible to add New-JiraSession to your PowerShell profile, which should cause PSJira to create a Web session each time PowerShell starts.
