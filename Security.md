@@ -24,4 +24,4 @@ To obtain information about the saved Jira session, use Get-JiraSession:
 Get-JiraSession
 ```
 
-For even easier authentication, it's possible to add New-JiraSession to your PowerShell profile, which should cause PSJira to create a Web session each time PowerShell starts.
+For even easier authentication, it's possible to add New-JiraSession to your PowerShell profile, which should cause PSJira to create a Web session each time PowerShell starts.  You can use PowerShell's Export-CliXml or ConvertFrom-SecureString to save secured credentials to disk, then read them in your profile with Import-CliXml or ConvertTo-SecureString.
