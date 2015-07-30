@@ -6,7 +6,7 @@ First, you'll need to configure your Jira server using Set-JiraConfigServer.  Se
 Set-JiraConfigServer -Server https://example.jira.com
 ```
 
-Next up, create a PSJira session with your Jira credentials.  You will need to do this each time you start a new PowerShell session.  See the [[Security]] page for more information on sessions and security.
+Next up, create a PSJira session with your Jira credentials.  You will need to do this each time you start a new PowerShell session (or add this to your PowerShell profile).  See the [[Security]] page for more information on sessions and security.
 
 ```powershell
 New-JiraSession -Credential (Get-Credential)
