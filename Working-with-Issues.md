@@ -73,3 +73,21 @@ Get-JiraIssue TEST-01 | Invoke-JiraIssueTransition -Transition 11
 # If you attempt to invoke a transition that the issue doesn't support, an exception will be thrown and no changes will be made to JIRA.
 
 ```
+
+## Creating Issues
+
+A lot of data is necessary in order to create issues in JIRA, and in some environments, there are even some custom fields marked as mandatory.  Before creating an issue, we can get some metadata about the project and issue type, in order to find out which fields we need to provide to create an issue:
+
+```powershell
+# This returns all available fields when creating an issue
+Get-JiraIssueCreateMetadata -Project TEST -IssueType Bug
+
+# Show only the required fields
+Get-JiraIssueCreateMetadata -Project TEST -IssueType Bug | ? {$_.Required -eq $true}
+```
+
+Armed with this information, you can create an issue in JIRA.  If any custom fields are required, you can use a hashtable to provide them, identified by either the field name or the field ID.
+
+```powershell
+New-JiraIssue -Project TEST -IssueType Bug -Priority 1 -Summary 'Test issue from PowerShell' -Description 'This is a test issue created from the PSJira module in PowerShell.' -Fields {'Custom Field Name 1'='foo';'customfield_10001'='bar';}
+```
