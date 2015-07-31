@@ -32,10 +32,14 @@ Get-JiraIssue -Query "created >= -7d AND reporter in (replicaJunction)"
 These functions are written to feel as much like native PowerShell as possible.  You can use these functions individually, but they also work fine through the pipeline.  Some examples of each use are provided.
 
 ```powershell
+# Change the issue summary
 Get-JiraIssue -Key TEST-01 | Set-JiraIssue -Summary 'Modified issue summary'
-```
 
-### Assign an issue
+# Edit the description of an issue (in this case, appending to the existing description)
+$issue = Get-JiraIssue -Key TEST-01
+Set-JiraIssue -Issue TEST-01 -Description "$($issue.Description)`n`nEdit: Also foo."
+
+# Assign an issue
 ```powershell
 Set-JiraIssue -Issue TEST-01 -Assignee replicaJunction
 ```
@@ -53,4 +57,19 @@ Here's a slightly more advanced example: search for all issues containing a spec
 
 ```powershell
 Get-JiraIssue -Query "text ~ "phrase" | Add-JiraIssueComment "'Phrase' is no longer available; this has been replaced by 'Magic.'"
+```
+
+### Issue transitions
+
+Transitions still need a bit of work to make them a bit more user-friendly.  The functionality is all here, though.
+
+```powershell
+# First, check what transitions are available to an issue
+Get-JiraIssue TEST-01 | Select-Object -ExpandProperty Transition
+
+# Assuming a transition with ID '11' is available...
+Get-JiraIssue TEST-01 | Invoke-JiraIssueTransition -Transition 11
+
+# If you attempt to invoke a transition that the issue doesn't support, an exception will be thrown and no changes will be made to JIRA.
+
 ```
