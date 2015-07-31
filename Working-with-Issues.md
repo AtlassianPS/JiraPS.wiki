@@ -33,11 +33,13 @@ These functions are written to feel as much like native PowerShell as possible. 
 
 ```powershell
 Get-JiraIssue -Key TEST-01 | Set-JiraIssue -Summary 'Modified issue summary'
+```
 
 ### Assign an issue
-```
+```powershell
 Set-JiraIssue -Issue TEST-01 -Assignee replicaJunction
 ```
+
 ### Adding comments
 
 ```powershell
