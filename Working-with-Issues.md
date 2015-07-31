@@ -6,7 +6,7 @@ At present, there are three ways you can get a reference to an issue in JIRA:
 
 1. Issue key - TEST-01.
 2. Issue ID - each issue contains an internal ID number. This is not often used since it's not publicly visible through JIRA's Web interface.
-3. Using JQL.  This is presently the only method to search for issues matching a certain query.
+3. Using [JQL](https://confluence.atlassian.com/display/JIRA/Advanced+Searching).  This is presently the only method to search for issues matching a certain query.
 
 ```powershell
 # Get JIRA issue with key TEST-01
@@ -17,6 +17,10 @@ Get-JiraIssue -Key 109
 ```
 
 ### JQL Examples
+
+[JQL](https://confluence.atlassian.com/display/JIRA/Advanced+Searching) is a query language similar to SQL in theory, but with rather different syntax.
+
+One of the easiest ways to get used to JQL is to use the search functions in JIRA's Web interface, then click the "Advanced" button to switch your search query from interactive buttons to a long string.  This will show you the raw JQL for your current search, which can be copied and pasted directly into the -Query parameter here.
 
 ```powershell
 # Issues created in the last week
