@@ -29,6 +29,15 @@ Get-JiraIssue -Query "created >= -7d AND reporter in (replicaJunction)"
 
 ## Modifying issues
 
+These functions are written to feel as much like native PowerShell as possible.  You can use these functions individually, but they also work fine through the pipeline.  Some examples of each use are provided.
+
+```powershell
+Get-JiraIssue -Key TEST-01 | Set-JiraIssue -Summary 'Modified issue summary'
+
+### Assign an issue
+```
+Set-JiraIssue -Issue TEST-01 -Assignee replicaJunction
+```
 ### Adding comments
 
 ```powershell
@@ -36,4 +45,10 @@ Get-JiraIssue -Query "created >= -7d AND reporter in (replicaJunction)"
 Add-JiraIssueComment -Issue TEST-01 -Comment "Test comment from PowerShell"
 
 Get-JiraIssue TEST-01 | Add-JiraIssueComment "Test comment from PowerShell (again)"
+```
+
+Here's a slightly more advanced example: search for all issues containing a specific phrase, and add a comment to them.
+
+```powershell
+Get-JiraIssue -Query "text ~ "phrase" | Add-JiraIssueComment "'Phrase' is no longer available; this has been replaced by 'Magic.'"
 ```
