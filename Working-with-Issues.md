@@ -44,7 +44,6 @@ $issue = Get-JiraIssue -Key TEST-01
 Set-JiraIssue -Issue TEST-01 -Description "$($issue.Description)`n`nEdit: Also foo."
 
 # Assign an issue
-```powershell
 Set-JiraIssue -Issue TEST-01 -Assignee replicaJunction
 ```
 
