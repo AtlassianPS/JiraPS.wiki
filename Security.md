@@ -18,10 +18,16 @@ If you prefer not to constantly pass your credentials around, PSJira also suppor
 New-JiraSession -Credential (Get-Credential myjirauser)
 ```
 
-To obtain information about the saved Jira session, use Get-JiraSession:
+To obtain information about the saved JIRA session, use Get-JiraSession:
 
 ```powershell
 Get-JiraSession
+```
+
+By default, JIRA automatically times out open sessions after 5 hours (though that can be [configured](https://confluence.atlassian.com/display/JIRAKB/How+to+change+the+default+session+timeout)).  To manually close a saved PSJira session before then, use Remove-JiraSession:
+
+```powershell
+Remove-JiraSession
 ```
 
 For even easier authentication, it's possible to add New-JiraSession to your PowerShell profile, which should cause PSJira to create a Web session each time PowerShell starts.  You can use PowerShell's Export-CliXml or ConvertFrom-SecureString to save secured credentials to disk, then read them in your profile with Import-CliXml or ConvertTo-SecureString.
