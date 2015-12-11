@@ -46,8 +46,6 @@ Remove-JiraGroupMember -Group 'jira-users' -User 'powershell' -Credential (Get-C
 
 ## Managing Groups
 
-### Creating Groups
-
 ```powershell
 # Create a group...
 New-JiraGroup -GroupName 'PowerShell-Group' -Credential (Get-Credential)
