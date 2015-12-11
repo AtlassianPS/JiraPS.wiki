@@ -1,8 +1,8 @@
 [[Getting Started]]
 
-[[Working with Issues]]
+[[Issues]]
 
-[[Working with Users]]
+[[Users & Groups]]
 
 ***
 
