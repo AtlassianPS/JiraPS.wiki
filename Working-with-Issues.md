@@ -26,6 +26,11 @@ Get-JiraIssue -Key 109
 
 [JQL](https://confluence.atlassian.com/display/JIRA/Advanced+Searching) is a query language similar to SQL in theory, but with rather different syntax.  JQL is currently the only way to search JIRA for issues through PSJira.
 
+```powershell
+# Returns all issues created by replicaJunction
+Get-JiraIssue -Query "reporter in (replicaJunction)"
+```
+
 One of the easiest ways to get used to JQL is to use the search functions in JIRA's Web interface, then click the "Advanced" button to switch your search query from interactive buttons to a long string. This will show you the raw JQL for your current search, which can be copied and pasted directly into the -Query parameter here.
 
 ```powershell
@@ -55,11 +60,6 @@ Get-JiraIssue -Query "created >= 2000-01-01" -MaxResults 25 -StartIndex 50
 ```
 
 StartIndex is zero-based.
-
-```powershell
-# Returns all user
-Get-JiraIssue -Query "reporter in (replicaJunction)"
-```
 
 ### Filters
 
