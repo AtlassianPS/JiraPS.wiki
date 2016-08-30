@@ -1,5 +1,3 @@
-Welcome to the PSJira wiki!
-
 ## Installing PSJira
 
 If you have access to the PowerShellGet module, it's very simple to install PSJira through the PowerShell Gallery:
