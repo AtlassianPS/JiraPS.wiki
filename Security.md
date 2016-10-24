@@ -35,7 +35,7 @@ For even easier authentication, it's possible to add New-JiraSession to your Pow
 For example, this is how to pass credentials for non interactive user. (scripting/automation)
 
 First, create your cred.txt file
-```
+```powershell
 $passwd = ConvertTo-SecureString “PlainTextPassword” -AsPlainText -Force
 $encrypted = ConvertFrom-SecureString -secureString $passwd
 $encrypted | Set-Content cred.txt
@@ -43,7 +43,7 @@ $encrypted | Set-Content cred.txt
 
 
 Then, call your credential from your text file in your .ps1 : 
-```
+```powershell
 $secure = get-content cred.txt | convertto-securestring
 $cred = New-Object System.Management.Automation.PSCredential ("User", $secure)
 New-JiraSession -Credential $cred
