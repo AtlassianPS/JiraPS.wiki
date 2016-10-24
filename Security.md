@@ -31,3 +31,20 @@ Remove-JiraSession
 ```
 
 For even easier authentication, it's possible to add New-JiraSession to your PowerShell profile, which should cause PSJira to create a Web session each time PowerShell starts.  You can use PowerShell's Export-CliXml or ConvertFrom-SecureString to save secured credentials to disk, then read them in your profile with Import-CliXml or ConvertTo-SecureString.
+
+For example, this is how to pass credentials for non interactive user. (scripting/automation)
+
+First, create your cred.txt file
+```
+$passwd = ConvertTo-SecureString “PlainTextPassword” -AsPlainText -Force
+$encrypted = ConvertFrom-SecureString -secureString $passwd
+$encrypted | Set-Content cred.txt
+```
+
+
+Then, call your credential from your text file in your .ps1 : 
+```
+$secure = get-content cred.txt | convertto-securestring
+$cred = New-Object System.Management.Automation.PSCredential ("User", $secure)
+New-JiraSession -Credential $cred
+```
